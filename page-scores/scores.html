@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Metro Guessr - Scores</title>
+
+    <!-- Chargement de la police Gasoek One -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap" rel="stylesheet">
+
+    <!-- Chargement du CSS -->
+    <link rel="stylesheet" href="scores.css">
+
+    <!-- Chargement du JavaScript -->
+    <script src="scores.js" defer></script>
+
+</head>
+
+<body>
+
+    <main class="result-page">
+
+        <header class="page-header">
+            <h1>METRO GUESSR</h1>
+            <p>Découvre ton classement et les meilleurs joueurs !</p>
+        </header>
+
+
+        <div class="dashboard">
+
+            <!-- Bloc 1 : DETAILS DES POINTS -->
+
+            <section class="card details-card">
+
+                <h2>DÉTAIL DE VOS POINTS</h2>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Station</th>
+                            <th>Distance</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="station-details">
+                        <!-- Les 10 stations en JavaScript -->
+                    </tbody>
+
+                </table>
+
+            </section>
+
+
+            <!-- Bloc 2 : RESULTAT PERSONNEL -->
+
+            <section class="card personal-result-card">
+
+                <h2>VOTRE RÉSULTAT</h2>
+
+                <p class="player-name" id="player-name"></p>
+
+                <p class="score" id="player-score"></p>
+
+                <p class="score-label">POINTS OBTENUS</p>
+
+                <div class="result-details">
+
+                    <div>
+                        <p class="detail-value" id="player-rank"></p>
+                        <p class="detail-label">CLASSEMENT</p>
+                    </div>
+
+                    <div>
+                        <p class="detail-value" id="player-accuracy"></p>
+                        <p class="detail-label">RÉUSSITE</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Bloc 3 : MEILLEUR JOUEUR -->
+
+            <section class="card best-player-card">
+
+                <h2>MEILLEUR JOUEUR</h2>
+
+                <div id="best-player">
+                    <!-- Le meilleur joueur en JavaScript -->
+                </div>
+
+            </section>
+
+
+        <!-- Bloc 4 : CLASSEMENT GENERAL -->
+
+        <section class="card leaderboard-card">
+
+            <h2>CLASSEMENT GÉNÉRAL</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rang</th>
+                        <th>Joueur</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaderboard">
+                    <!-- Les joueurs en JavaScript -->
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </div>
+
+
+
+        <!-- BOUTONS DE NAVIGATION -->
+
+        <footer class="page-footer">
+
+            <button type="button" id="home-button">
+                Retour à l'accueil
+            </button>
+
+            <button type="button" id="replay-button">
+                Rejouer
+            </button>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>
