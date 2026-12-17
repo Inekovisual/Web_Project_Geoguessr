@@ -102,13 +102,17 @@ boutonLancer.addEventListener("click", function() {
     localStorage.setItem("difficulteMetroGuessr", difficulte);
 
     // Aller vers la page du jeu
-    window.location.href = "jeu.html";
-
+    window.location.href = "../page_de_jeu/jeu.html";
 });
 
 const boutonRetour = document.getElementById("bouton-retour");
 
 boutonRetour.addEventListener("click", function() {
-    ecran2.classList.remove("actif");
-    ecran1.classList.add("actif");
+
+    ecranReglages.classList.remove("actif");
+    ecranAccueil.classList.add("actif");
+
+    indicateur2.classList.remove("actif-indicateur");
+    indicateur1.classList.add("actif-indicateur");
+
 });

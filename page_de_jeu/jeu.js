@@ -640,8 +640,7 @@ function terminerPartie() {
 
 
     // Aller vers la page des scores
-    window.location.href = "scores.html";
-
+    window.location.href = "../page_score/scores.html";
 }
 
 
@@ -675,8 +674,7 @@ boutonQuitter.addEventListener("click", function() {
 
     if (confirmation) {
 
-        window.location.href = "index.html";
-
+        window.location.href = "../page_d'accueil/index.html";
     }
 
 });

@@ -311,8 +311,7 @@ const boutonRejouer = document.getElementById("replay-button");
 
 boutonAccueil.addEventListener("click", function() {
 
-    window.location.href = "index.html";
-
+    window.location.href = "../page_d'accueil/index.html";
 });
 
 
