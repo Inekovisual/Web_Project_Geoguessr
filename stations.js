@@ -324,129 +324,129 @@ const stations = [
     anecdote: "Son nom rappelle le quartier de la Glacière, dont l'histoire est liée aux anciennes activités de production et de conservation de glace."
   },
   {
-    "id": 37,
-    "nom": "Corvisart",
-    "lignes": ["6"],
-    "latitude": 48.8297785,
-    "longitude": 2.3504704,
-    "photoInterieur": "../images/corvisart.jpg",
-    "anecdote": "La station rend hommage à Jean-Nicolas Corvisart, médecin clinicien français qui fut notamment le médecin personnel de l'empereur Napoléon Ier."
+    id: 37,
+    nom: "Corvisart",
+    lignes: ["6"],
+    latitude: 48.8297785,
+    longitude: 2.3504704,
+    photoInterieur: "../images/corvisart.jpg",
+    anecdote: "La station rend hommage à Jean-Nicolas Corvisart, médecin clinicien français qui fut notamment le médecin personnel de l'empereur Napoléon Ier."
   },
   {
-    "id": 38,
-    "nom": "Nationale",
-    "lignes": ["6"],
-    "latitude": 48.8331986,
-    "longitude": 2.3628553,
-    "photoInterieur": "../images/nationale.jpg",
-    "anecdote": "La station doit son nom à la rue Nationale, baptisée après la Révolution de 1848 en hommage à la Garde nationale."
+    id: 38,
+    nom: "Nationale",
+    lignes: ["6"],
+    latitude: 48.8331986,
+    longitude: 2.3628553,
+    photoInterieur: "../images/nationale.jpg",
+    anecdote: "La station doit son nom à la rue Nationale, baptisée après la Révolution de 1848 en hommage à la Garde nationale."
   },
   {
-    "id": 39,
-    "nom": "Chevaleret",
-    "lignes": ["6"],
-    "latitude": 48.8349549,
-    "longitude": 2.3680817,
-    "photoInterieur": "../images/chevaleret.jpg",
-    "anecdote": "La station porte le nom de la rue du Chevaleret, laquelle tient son nom d'un lieu-dit de la commune d'Ivry-sur-Seine où elle était située autrefois."
+    id: 39,
+    nom: "Chevaleret",
+    lignes: ["6"],
+    latitude: 48.8349549,
+    longitude: 2.3680817,
+    photoInterieur: "../images/chevaleret.jpg",
+    anecdote: "La station porte le nom de la rue du Chevaleret, laquelle tient son nom d'un lieu-dit de la commune d'Ivry-sur-Seine où elle était située autrefois."
   },
   {
-    "id": 40,
-    "nom": "Quai de la Gare",
-    "lignes": ["6"],
-    "latitude": 48.8370762,
-    "longitude": 2.3729066,
-    "photoInterieur": "../images/quai_de_la_gare.jpg",
-    "anecdote": "La station se trouve près de la Seine et de la Bibliothèque nationale de France, sur le site François-Mitterrand."
+    id: 40,
+    nom: "Quai de la Gare",
+    lignes: ["6"],
+    latitude: 48.8370762,
+    longitude: 2.3729066,
+    photoInterieur: "../images/quai_de_la_gare.jpg",
+    anecdote: "La station se trouve près de la Seine et de la Bibliothèque nationale de France, sur le site François-Mitterrand."
   },
   {
-    "id": 41,
-    "nom": "Wagram",
-    "lignes": ["3"],
-    "latitude": 48.883935,
-    "longitude": 2.304236,
-    "photoInterieur": "../images/wagram.webp",
-    "anecdote": "La station porte le nom de la bataille de Wagram, en Autriche, remportée par Napoléon Ier en 1809."
+    id: 41,
+    nom: "Wagram",
+    lignes: ["3"],
+    latitude: 48.883935,
+    longitude: 2.304236,
+    photoInterieur: "../images/wagram.webp",
+    anecdote: "La station porte le nom de la bataille de Wagram, en Autriche, remportée par Napoléon Ier en 1809."
   },
   {
-    "id": 42,
-    "nom": "Pereire",
-    "lignes": ["3"],
-    "latitude": 48.8847004,
-    "longitude": 2.2989827,
-    "photoInterieur": "../images/pereire.jpg",
-    "anecdote": "La station rend hommage aux frères Émile et Isaac Pereire, entrepreneurs et figures importantes du développement économique du XIXe siècle."
+    id: 42,
+    nom: "Pereire",
+    lignes: ["3"],
+    latitude: 48.8847004,
+    longitude: 2.2989827,
+    photoInterieur: "../images/pereire.jpg",
+    anecdote: "La station rend hommage aux frères Émile et Isaac Pereire, entrepreneurs et figures importantes du développement économique du XIXe siècle."
   },
   {
-    "id": 43,
-    "nom": "Porte de Champerret",
-    "lignes": ["3"],
-    "latitude": 48.8859272,
-    "longitude": 2.2934906,
-    "photoInterieur": "../images/porte_de_champerret.jpg",
-    "anecdote": "Son nom rappelle l'ancienne porte de Champerret, aménagée dans les fortifications qui entouraient Paris au XIXe siècle."
+    id: 43,
+    nom: "Porte de Champerret",
+    lignes: ["3"],
+    latitude: 48.8859272,
+    longitude: 2.2934906,
+    photoInterieur: "../images/porte_de_champerret.jpg",
+    anecdote: "Son nom rappelle l'ancienne porte de Champerret, aménagée dans les fortifications qui entouraient Paris au XIXe siècle."
   },
   {
-    "id": 44,
-    "nom": "Vaugirard",
-    "lignes": ["12"],
-    "latitude": 48.8395785,
-    "longitude": 2.3012923,
-    "photoInterieur": "../images/vaugirard.jpg",
-    "anecdote": "Le quartier tire son nom de l'ancien village de Vaugirard, annexé à Paris en 1860."
+    id: 44,
+    nom: "Vaugirard",
+    lignes: ["12"],
+    latitude: 48.8395785,
+    longitude: 2.3012923,
+    photoInterieur: "../images/vaugirard.jpg",
+    anecdote: "Le quartier tire son nom de l'ancien village de Vaugirard, annexé à Paris en 1860."
   },
   {
-    "id": 45,
-    "nom": "Volontaires",
-    "lignes": ["12"],
-    "latitude": 48.8415194,
-    "longitude": 2.3080031,
-    "photoInterieur": "../images/volontaires.jpg",
-    "anecdote": "La station doit son nom à une ancienne impasse transformée en ruelle par des habitants volontaires en 1822, avant qu’un « s » ne soit ajouté en hommage aux soldats volontaires de l’an II de la Révolution."
+    id: 45,
+    nom: "Volontaires",
+    lignes: ["12"],
+    latitude: 48.8415194,
+    longitude: 2.3080031,
+    photoInterieur: "../images/volontaires.jpg",
+    anecdote: "La station doit son nom à une ancienne impasse transformée en ruelle par des habitants volontaires en 1822, avant qu’un « s » ne soit ajouté en hommage aux soldats volontaires de l’an II de la Révolution."
   },
   {
-    "id": 46,
-    "nom": "Falguière",
-    "lignes": ["12"],
-    "latitude": 48.8443954,
-    "longitude": 2.3175634,
-    "photoInterieur": "../images/falguiere.jpg",
-    "anecdote": "La station rend hommage au sculpteur français Alexandre Falguière, connu notamment pour ses œuvres réalisées au XIXe siècle."
+    id: 46,
+    nom: "Falguière",
+    lignes: ["12"],
+    latitude: 48.8443954,
+    longitude: 2.3175634,
+    photoInterieur: "../images/falguiere.jpg",
+    anecdote: "La station rend hommage au sculpteur français Alexandre Falguière, connu notamment pour ses œuvres réalisées au XIXe siècle."
   },
   {
-    "id": 47,
-    "nom": "La Motte-Picquet - Grenelle",
-    "lignes": ["6", "8", "10"],
-    "latitude": 48.8489809,
-    "longitude": 2.2981916,
-    "photoInterieur": "../images/la_motte_picquet_grenelle.jpg",
-    "anecdote": "La station porte le nom de l'amiral Toussaint-Guillaume Picquet de La Motte, officier de marine français du XVIIIe siècle."
+    id: 47,
+    nom: "La Motte-Picquet - Grenelle",
+    lignes: ["6", "8", "10"],
+    latitude: 48.8489809,
+    longitude: 2.2981916,
+    photoInterieur: "../images/la_motte_picquet_grenelle.jpg",
+    anecdote: "La station porte le nom de l'amiral Toussaint-Guillaume Picquet de La Motte, officier de marine français du XVIIIe siècle."
   },
   {
-    "id": 48,
-    "nom": "Cambronne",
-    "lignes": ["6"],
-    "latitude": 48.8475338,
-    "longitude": 2.3029524,
-    "photoInterieur": "../images/cambronne.jpg",
-    "anecdote": "La station porte le nom du général Pierre Cambronne, connu pour sa participation aux guerres napoléonienne à Waterloo en 1815."
+    id: 48,
+    nom: "Cambronne",
+    lignes: ["6"],
+    latitude: 48.8475338,
+    longitude: 2.3029524,
+    photoInterieur: "../images/cambronne.jpg",
+    anecdote: "La station porte le nom du général Pierre Cambronne, connu pour sa participation aux guerres napoléonienne à Waterloo en 1815."
   },
   {
-    "id": 49,
-    "nom": "Dupleix",
-    "lignes": ["6"],
-    "latitude": 48.8504212,
-    "longitude": 2.2936685,
-    "photoInterieur": "../images/dupleix.jpg",
-    "anecdote": "La station rend hommage à Joseph François Dupleix, administrateur français qui fut gouverneur général des établissements français en Inde au XVIIIe siècle."
+    id: 49,
+    nom: "Dupleix",
+    lignes: ["6"],
+    latitude: 48.8504212,
+    longitude: 2.2936685,
+    photoInterieur: "../images/dupleix.jpg",
+    anecdote: "La station rend hommage à Joseph François Dupleix, administrateur français qui fut gouverneur général des établissements français en Inde au XVIIIe siècle."
   },
   {
-    "id": 50,
-    "nom": "Varenne",
-    "lignes": ["13"],
-    "latitude": 48.856845,
-    "longitude": 2.315197,
-    "photoInterieur": "../images/varenne.jpg",
-    "anecdote": "Depuis 1978, des reproductions du Penseur et d'une sculpture d'Honoré de Balzac d'Auguste Rodin trônent sur le quai central, transformant la station en avant-goût du musée Rodin tout proche."
+    id: 50,
+    nom: "Varenne",
+    lignes: ["13"],
+    latitude: 48.856845,
+    longitude: 2.315197,
+    photoInterieur: "../images/varenne.jpg",
+    anecdote: "Depuis 1978, des reproductions du Penseur et d'une sculpture d'Honoré de Balzac d'Auguste Rodin trônent sur le quai central, transformant la station en avant-goût du musée Rodin tout proche."
   }
 ];
