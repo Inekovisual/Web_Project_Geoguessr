@@ -1,0 +1,302 @@
+/* ENLEVER LES MARGES PAR DEFAUT DU NAVIGATEUR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* STYLE GENERAL DE LA PAGE */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    color: #30363d;
+    min-height: 100vh;
+}
+
+/* CONTENEUR PRINCIPAL */
+.accueil {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 30px;
+}
+
+/* LES DEUX ECRANS */
+.ecran {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+}
+
+.ecran.actif {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* PREMIER ECRAN */
+
+/* GRAND TITRE */
+.titre-principal {
+    color: #2478cf;
+    font-size: 88px;
+    font-weight: 1000;
+    letter-spacing: -3px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* SOUS-TITRE */
+.sous-titre {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* TEXTE EXPLICATIF */
+.description {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.35;
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+/* BOUTONS PRINCIPAUX */
+.bouton-principal {
+    background-color: #2478cf;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    width: 280px;
+    min-height: 54px;
+    font-size: 21px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.bouton-principal:hover {
+    background-color: #1765b5;
+    transform: translateY(-2px);
+}
+
+#bouton-retour {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border: 2px solid white;
+    border-radius: 25px;
+    background-color: transparent;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+#bouton-retour:hover {
+    background-color: white;
+    color: #1972d2;
+}
+
+/* DEUXIEME ECRAN */
+
+/* TITRE DES REGLAGES */
+.titre-reglages {
+    align-self: flex-start;
+    font-size: 28px;
+    font-weight: 750;
+    margin-bottom: 45px;
+}
+
+/* LIGNES DES REGLAGES */
+.ligne-reglage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+/* NOM DES REGLAGES */
+.nom-reglage {
+    font-size: 21px;
+    white-space: nowrap;
+}
+
+/* GROUPE DE BOUTONS */
+.choix-options {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+/* BOUTONS DE CHOIX */
+.option {
+    min-width: 155px;
+    min-height: 44px;
+    padding: 7px 22px;
+    border: 1px solid #eeeeee;
+    border-radius: 30px;
+    background-color: white;
+    color: #30363d;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+/* OPTION SELECTIONNEE */
+.option.selectionnee {
+    background-color: #2478cf;
+    color: white;
+    border-color: #2478cf;
+}
+
+/* EFFET AU SURVOL */
+.option:hover {
+    border-color: #2478cf;
+}
+
+/* BOUTON LANCER */
+#bouton-lancer {
+    margin-top: 70px;
+    margin-bottom: 65px;
+}
+
+/* INDICATEURS EN BAS */
+.indicateurs {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.indicateur {
+    width: 9px;
+    height: 9px;
+    border-radius: 10px;
+    background-color: #e7e9ec;
+    transition: width 0.2s, background-color 0.2s;
+}
+
+.indicateur.actif-indicateur {
+    width: 22px;
+    background-color: #2478cf;
+}
+
+/* ADAPTATION AUX ECRANS PLUS PETITS */
+@media (max-width: 800px) {
+
+    .titre-principal {
+        font-size: 58px;
+    }
+
+    .sous-titre {
+        font-size: 19px;
+    }
+
+    .description {
+        font-size: 16px;
+    }
+
+    .ligne-reglage {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .choix-options {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .option {
+        min-width: 0;
+        flex: 1;
+        font-size: 16px;
+        padding: 8px 12px;
+    }
+
+    #bouton-lancer {
+    margin-top: 35px;
+    margin-bottom: 55px;
+    }
+
+    .indicateurs {
+        bottom: 35px;
+    }
+}
+
+/* ADAPTATION AUX TELEPHONES */
+@media (max-width: 480px) {
+
+    .accueil {
+        padding: 22px;
+    }
+
+    .titre-principal {
+        font-size: 43px;
+        letter-spacing: -1px;
+    }
+
+    .sous-titre {
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    .description {
+        font-size: 15px;
+        margin-bottom: 40px;
+    }
+
+    .titre-reglages {
+        font-size: 25px;
+        margin-bottom: 35px;
+    }
+
+    .nom-reglage {
+        font-size: 18px;
+    }
+
+    .option {
+        font-size: 14px;
+    }
+
+    .bouton-principal {
+        width: 240px;
+        font-size: 18px;
+    }
+}
+
+
+/* CHAMP DE SAISIE DU PSEUDO */
+.champ-pseudo {
+    width: 300px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid #eeeeee;
+    border-radius: 30px;
+    background-color: white;
+    color: #30363d;
+    font-size: 17px;
+    outline: none;
+}
+
+.champ-pseudo:focus {
+    border-color: #2478cf;
+    box-shadow: 0 0 0 2px rgba(36, 120, 207, 0.12);
+}
+
+@media (max-width: 800px) {
+    .champ-pseudo {
+        width: 100%;
+    }
+}
