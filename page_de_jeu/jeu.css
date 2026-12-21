@@ -139,6 +139,19 @@ body {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
+.station-name {
+    margin: 0;
+    padding: 7px 12px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    color: white;
+    background-color: #25303B;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 #station-photo {
     display: block;
     width: 100%;
@@ -146,7 +159,6 @@ body {
     min-height: 0;
     max-height: none;
     object-fit: cover;
-    background-color: #64B5F6;
 }
 
 
