@@ -46,7 +46,7 @@ body {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 1440px;
+    /* max-width: 1440px; */
     min-height: 100vh;
     margin: 0;
     padding: 25px 50px;
@@ -256,6 +256,11 @@ button:hover {
         padding: 20px;
     }
 
+    .game-header {
+        margin-left: 32px;
+        margin-right: 32px;
+    }
+
     .round h1 {
         font-size: 25px;
     }
@@ -277,6 +282,8 @@ button:hover {
     .game-header {
         grid-template-columns: 1fr 1fr;
         row-gap: 15px;
+        margin-left: 32px;
+        margin-right: 32px;
     }
 
     .round {
@@ -306,22 +313,27 @@ button:hover {
         font-size: 24px;
     }
 
-    .visual-container,
-    #station-photo {
-        width: 100%;
+    .visual-container {
         max-height: 26vh;
+        height: auto;
+        width: auto;
+        position: static;
+    }
+
+    #station-photo {
+        display: none;
     }
 
     #validate-button {
-        width: auto;
-        left: 15px;
-        right: 15px;
-        bottom: 15px;
+        position: static;
+        width: 100%;
     }
 
     .round-result {
         width: 100%;
         padding: 12px;
+        max-height: 20vh;
+        overflow-y: scroll;
     }
 
     .round-anecdote {

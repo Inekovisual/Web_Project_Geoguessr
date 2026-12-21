@@ -495,6 +495,8 @@ function mancheSuivante() {
 
   ligneDistance = null;
 
+  etaHTML.innerHTML = "";
+
   // Supprimer les anciens marqueurs et la ligne
   carte.eachLayer(function (layer) {
     if (layer instanceof L.Marker || layer instanceof L.Polyline) {
