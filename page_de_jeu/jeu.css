@@ -83,8 +83,8 @@ body {
     position: relative;
     flex: 1;
     min-height: 550px;
-    display: flex;
-    flex-direction: column;
+    /* display: flex;
+    flex-direction: column; */
 }
 
 
@@ -178,7 +178,8 @@ button:hover {
 /* GROUPE DES BOUTONS EN HAUT A DROITE */
 .header-buttons {
     display: flex;
-    align-items: center;
+    justify-items: center;
+    justify-content: flex-end;
     gap: 10px;
 }
 
