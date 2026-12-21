@@ -287,7 +287,7 @@ function calculerTrajet(lat1, lon1, lat2, lon2) {
         {
           headers: {
             // Clé API à saisir
-            "apiKey" : "UkopMvy8UapuAWz12h8R6gcZea7mNxAy"
+            "apiKey" : ""
           }
         }
     )
