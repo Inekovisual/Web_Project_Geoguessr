@@ -1,82 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Metro Guessr - Jeu</title>
 
     <!-- Police du jeu -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- CSS de Leaflet -->
-    <link rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
 
     <!-- CSS de notre page -->
-    <link rel="stylesheet" href="jeu.css">
+    <link rel="stylesheet" href="jeu.css" />
+  </head>
 
-</head>
-
-<body>
-
+  <body>
     <main class="game-page">
+      <!-- CARTE -->
 
-        <!-- EN-TETE DU JEU -->
+      <div id="map-container">
+        <div id="map"></div>
+      </div>
 
-        <header class="game-header">
+      <!-- EN-TETE DU JEU -->
 
-            <div class="timer">
-                <span>TEMPS</span>
-                <strong id="timer">--:--</strong>
-            </div>
+      <header class="game-header">
+        <div class="timer">
+          <span>TEMPS</span>
+          <strong id="timer">--:--</strong>
+        </div>
 
-            <div class="round">
-                <h1>METRO GUESSR</h1>
-                <p id="round-number">MANCHE 1 / 10</p>
-            </div>
+        <div class="round">
+          <h1>METRO GUESSR</h1>
+          <p id="round-number">MANCHE 1 / 10</p>
+        </div>
 
-            <div class="header-buttons">
+        <div class="header-buttons">
+          <button type="button" id="quit-game">QUITTER</button>
+        </div>
+      </header>
 
-                <button type="button" id="quit-game">
-                    QUITTER
-                </button>
+      <!-- ZONE PRINCIPALE -->
 
-                <button type="button" id="toggle-view">
-                    CARTE
-                </button>
+      <section class="game-content">
+        <!-- PHOTO DE LA STATION -->
 
-            </div>
+        <div id="photo-container" class="visual-container">
+          <p id="station-name" class="station-name"></p>
+          <img
+            id="station-photo"
+            src=""
+            alt="Photographie de la station de métro à deviner"
+          />
+        </div>
 
-        </header>
+        <!-- INFORMATIONS APRES VALIDATION -->
 
+        <div id="round-result" class="round-result hidden">
+          <p id="distance-result"></p>
 
-        <!-- ZONE PRINCIPALE -->
+          <p id="eta-result"></p>
 
-        <section class="game-content">
+          <p id="score-result"></p>
 
-            <!-- PHOTO DE LA STATION -->
-
-            <div id="photo-container" class="visual-container">
-
-                <img id="station-photo"
-                     src=""
-                     alt="Photographie de la station de métro à deviner">
-
-            </div>
-
-
-            <!-- CARTE -->
-
-            <div id="map-container" class="visual-container hidden">
-
-                <div id="map"></div>
-
-            </div>
-
+          <p id="round-anecdote" class="round-anecdote"></p>
+        </div>
 
             <!-- INFORMATIONS APRES VALIDATION -->
 
@@ -100,9 +98,11 @@
             </button>
 
         </section>
+        <!-- BOUTON VALIDER -->
 
+        <button type="button" id="validate-button">VALIDER</button>
+      </section>
     </main>
-
 
     <!-- Bibliothèque Leaflet -->
 
@@ -115,6 +115,5 @@
     <!-- JavaScript du jeu -->
 
     <script src="jeu.js"></script>
-
-</body>
+  </body>
 </html>

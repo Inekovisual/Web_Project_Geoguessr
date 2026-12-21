@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
 /* ENLEVER LES MARGES PAR DEFAUT DU NAVIGATEUR */
 * {
     margin: 0;
@@ -7,9 +9,9 @@
 
 /* STYLE GENERAL DE LA PAGE */
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: white;
-    color: #30363d;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: #25303B;
+    color: white;
     min-height: 100vh;
 }
 
@@ -35,58 +37,73 @@ body {
 .ecran.actif {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 50px;
+    margin: 0;
 }
 
 /* PREMIER ECRAN */
 
+#ecran-accueil{
+    align-items: center;
+}
+
 /* GRAND TITRE */
 .titre-principal {
-    color: #2478cf;
-    font-size: 88px;
-    font-weight: 1000;
-    letter-spacing: -3px;
+    color: #64B5F6;
+    font-size: 100px;
+    font-family: "Gasoek One", sans-serif;
+    font-weight: 400;
     text-align: center;
     margin-bottom: 12px;
+    margin: 0;
 }
+
 
 /* SOUS-TITRE */
 .sous-titre {
+  font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 22px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 35px;
+    margin: 0;
+}
+
+.titres{
+    display: flex;
+    flex-direction: column;
 }
 
 /* TEXTE EXPLICATIF */
 .description {
-    font-size: 18px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 15px;
     font-style: italic;
-    line-height: 1.35;
     text-align: center;
-    margin-bottom: 55px;
 }
 
 /* BOUTONS PRINCIPAUX */
 .bouton-principal {
-    background-color: #2478cf;
-    color: white;
-    border: none;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: transparent;
     border-radius: 15px;
+    border: 2px solid white;
+    color: white;
     width: 280px;
     min-height: 54px;
-    font-size: 21px;
+    font-size: 20px;
+    font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
 }
 
+
 .bouton-principal:hover {
-    background-color: #1765b5;
+    background-color: #64B5F6;
+    border: solid 2px #64B5F6;
     transform: translateY(-2px);
 }
 
 #bouton-retour {
-    margin-top: 20px;
     padding: 12px 30px;
     border: 2px solid white;
     border-radius: 25px;
@@ -94,21 +111,38 @@ body {
     color: white;
     font-size: 1rem;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 #bouton-retour:hover {
-    background-color: white;
-    color: #1972d2;
+    background-color: #64B5F6;
+    border: solid 2px #64B5F6;
+    transform: translateY(-2px);
 }
 
 /* DEUXIEME ECRAN */
 
+#ecran-reglages{
+    margin: 0;
+    gap: 75px;
+    align-items: center;
+}
+
+/* RÉGLAGES ET BOUTON RETOUR */
+.retour_reglages{
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 25px;
+    width: 100%;
+}
+
 /* TITRE DES REGLAGES */
 .titre-reglages {
+    font-family: "Gasoek One", sans-serif;
     align-self: flex-start;
-    font-size: 28px;
-    font-weight: 750;
-    margin-bottom: 45px;
+    font-size: 35px;
+    font-weight: 400;
 }
 
 /* LIGNES DES REGLAGES */
@@ -117,11 +151,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 40px;
 }
 
 /* NOM DES REGLAGES */
 .nom-reglage {
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 21px;
     white-space: nowrap;
 }
@@ -136,35 +170,33 @@ body {
 
 /* BOUTONS DE CHOIX */
 .option {
+    font-family: "Plus Jakarta Sans", sans-serif;
     min-width: 155px;
     min-height: 44px;
     padding: 7px 22px;
-    border: 1px solid #eeeeee;
+    border: 2px solid #eeeeee;
     border-radius: 30px;
-    background-color: white;
-    color: #30363d;
-    font-size: 20px;
+    background-color: transparent;
+    color: white;
+    font-size: 17px;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
 }
 
 /* OPTION SELECTIONNEE */
 .option.selectionnee {
-    background-color: #2478cf;
+    background-color: #64B5F6;
     color: white;
-    border-color: #2478cf;
+    border-color: #64B5F6;
 }
 
 /* EFFET AU SURVOL */
 .option:hover {
-    border-color: #2478cf;
+    border-color: #64B5F6;
 }
 
 /* BOUTON LANCER */
-#bouton-lancer {
-    margin-top: 70px;
-    margin-bottom: 65px;
-}
+
 
 /* INDICATEURS EN BAS */
 .indicateurs {
@@ -187,7 +219,7 @@ body {
 
 .indicateur.actif-indicateur {
     width: 22px;
-    background-color: #2478cf;
+    background-color: #64B5F6;
 }
 
 /* ADAPTATION AUX ECRANS PLUS PETITS */
@@ -282,10 +314,10 @@ body {
     width: 300px;
     min-height: 44px;
     padding: 10px 16px;
-    border: 1px solid #eeeeee;
+    border: 2px solid #eeeeee;
     border-radius: 30px;
-    background-color: white;
-    color: #30363d;
+    background-color: transparent;
+    color: white;
     font-size: 17px;
     outline: none;
 }
