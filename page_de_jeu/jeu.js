@@ -20,14 +20,14 @@ const stationsPartie = stationsMelangees.slice(0, nombreManchesChoisi);
 const difficulteChoisie = localStorage.getItem("difficulteMetroGuessr") || "facile";
 
 // Definir le temps selon la difficulte
-let tempsParManche = 30;
+let tempsParManche = 40;
 
 if (difficulteChoisie === "intermediaire") {
-    tempsParManche = 20;
+    tempsParManche = 30;
 }
 
 if (difficulteChoisie === "difficile") {
-    tempsParManche = 10;
+    tempsParManche = 20;
 }
 
 
@@ -88,6 +88,8 @@ const chronometreHTML = document.getElementById("timer");
 const resultatMancheHTML = document.getElementById("round-result");
 
 const distanceHTML = document.getElementById("distance-result");
+
+const etaHTML = document.getElementById("eta-result");
 
 const scoreHTML = document.getElementById("score-result");
 
@@ -274,6 +276,76 @@ function calculerDistance(lat1, lon1, lat2, lon2) {
 
 }
 
+// CALCULER LA DISTANCE : TEMPS DE TRAJET
+
+function calculerTrajet(lat1, lon1, lat2, lon2) {
+    if (!lat2 || !lon2) return;
+
+    // Requête API vers IDF Mobilités pour obtenir le trajet optimal entre 2 coordonnées
+    // Documentation : https://prim.iledefrance-mobilites.fr/en/apis/idfm-navitia-general-v2
+    fetch(`https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/journeys?from=${lon1}%3B${lat1}&to=${lon2}%3B${lat2}`,
+        {
+          headers: {
+            // Clé API à saisir
+            "apiKey" : ""
+          }
+        }
+    )
+    .then(response => response.json())
+    .then(data => {
+        // On n'utilise que le meuilleur trajet
+        const trajet = data.journeys[0];
+        const duree = trajet.duration;
+
+        console.log(duree);
+        etaHTML.textContent = "Durée du trajet : " + Math.round(duree/3600) + " hours " + Math.round(duree%3600/60) + " minutes";
+        const moyens = trajet.sections;
+        const latlngs = [];
+        const polylines = [];
+        const stops = [];
+        let i = 0;
+
+        // Dessiner toutes les correspondance/transferts sur la carte
+        moyens.forEach(moyen => {
+            if (moyen.type !== 'waiting') {
+                // Inverser l'ordre des coordonnées geojson pour l'adapter à notre carte (latitude,longitude => longitude,latitude)
+                // On utilise donc map qui renvoie un nouveau array transformé
+                latlngs[i] = moyen.geojson.coordinates.map(coord => [
+                    coord[1],
+                    coord[0]
+                ]);
+                // à pied
+                if (!moyen.display_informations) {
+                    polylines[i] = L.polyline(latlngs[i], {
+                        color: 'black',
+                        weight: 3,
+                        dashArray: '5, 10'
+
+                    }).addTo(carte);
+                } 
+                else { // par transport commun
+                    polylines[i] = L.polyline(latlngs[i], {
+                        color: '#'+ moyen.display_informations.color,
+                        weight: 8
+                    }).addTo(carte);
+                    // dessiner les arrêts
+                    moyen.stop_date_times.forEach(stop => {
+                        stops[i] = L.circle([stop.stop_point.coord.lat,stop.stop_point.coord.lon],
+                        {
+                            radius: 20,
+                            fillColor: 'white',
+                            fillOpacity: 1,
+                            color: '#'+ moyen.display_informations.color,
+                            weight: 2
+                        }).addTo(carte);
+                    })
+                }
+                i++;
+            }
+        })
+    })
+    .catch(error => console.error('Error:', error));
+}
 
 // CALCULER LE SCORE
 
@@ -326,6 +398,8 @@ function validerManche() {
 
         // Calculer le score
         score = calculerScore(distance);
+
+        calculerTrajet(positionJoueur.lat, positionJoueur.lng, latitudeStation,longitudeStation);
 
     } else {
 
@@ -417,6 +491,8 @@ function validerManche() {
         distanceHTML.textContent = "Distance : " + distance + " km";
 
     } else {
+
+        etaHTML.textContent = "Aucun trajet"
 
         distanceHTML.textContent = "Aucune reponse - penalite de 30 km";
 
