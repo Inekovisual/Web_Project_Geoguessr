@@ -223,13 +223,13 @@ function calculerTrajet(lat1, lon1, lat2, lon2) {
     {
       headers: {
         // Clé API à saisir
-        apiKey: "",
+        apiKey: "ylWffOrPMMcQs6uvamcTLgyIFdBrLJYE",
       },
     },
   )
     .then((response) => response.json())
     .then((data) => {
-      // On n'utilise que le meuilleur trajet
+      // On n'utilise que le meilleur trajet
       const trajet = data.journeys[0];
       const duree = trajet.duration;
 
