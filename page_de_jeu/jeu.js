@@ -1,3 +1,6 @@
+// Clé API IDF Mobilités
+const MYAPIKEY = "";
+
 // SELECTION DES 10 STATIONS
 
 // Copier le tableau des stations
@@ -211,82 +214,119 @@ function calculerDistance(lat1, lon1, lat2, lon2) {
   return rayonTerre * c;
 }
 
-// CALCULER LA DISTANCE : TEMPS DE TRAJET
+// CALCULER LA DISTANCE : TRAJET + PERTURBATIONS
 
-function calculerTrajet(lat1, lon1, lat2, lon2) {
-  if (!lat2 || !lon2) return;
+async function calculerTrajet(lat1, lon1, lat2, lon2) {
+    if (lat2 == null || lon2 == null) return;
 
-  // Requête API vers IDF Mobilités pour obtenir le trajet optimal entre 2 coordonnées
-  // Documentation : https://prim.iledefrance-mobilites.fr/en/apis/idfm-navitia-general-v2
-  fetch(
-    `https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/journeys?from=${lon1}%3B${lat1}&to=${lon2}%3B${lat2}`,
-    {
-      headers: {
-        // Clé API à saisir
-        apiKey: "ylWffOrPMMcQs6uvamcTLgyIFdBrLJYE",
-      },
-    },
-  )
-    .then((response) => response.json())
-    .then((data) => {
-      // On n'utilise que le meilleur trajet
-      const trajet = data.journeys[0];
-      const duree = trajet.duration;
+    try {
+        // Requête API pour obtenir le trajet optimal entre 2 coordonnées
+        // Documentation : https://prim.iledefrance-mobilites.fr/fr/apis/idfm-navitia-general-v2
+        // Playground : https://prim.iledefrance-mobilites.fr/playground/index.html
+        const response = await fetch(`https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/journeys?from=${lon1}%3B${lat1}&to=${lon2}%3B${lat2}`,
+            {
+                headers: {
+                    "apiKey": MYAPIKEY
+                }
+            }
+        );
 
-      console.log(duree);
-      etaHTML.textContent =
-        "Durée du trajet : " +
-        Math.round(duree / 3600) +
-        " hours " +
-        Math.round((duree % 3600) / 60) +
-        " minutes";
-      const moyens = trajet.sections;
-      const latlngs = [];
-      const polylines = [];
-      const stops = [];
-      let i = 0;
-
-      // Dessiner toutes les correspondance/transferts sur la carte
-      moyens.forEach((moyen) => {
-        if (moyen.type !== "waiting") {
-          // Inverser l'ordre des coordonnées geojson pour l'adapter à notre carte (latitude,longitude => longitude,latitude)
-          // On utilise donc map qui renvoie un nouveau array transformé
-          latlngs[i] = moyen.geojson.coordinates.map((coord) => [
-            coord[1],
-            coord[0],
-          ]);
-          // à pied
-          if (!moyen.display_informations) {
-            polylines[i] = L.polyline(latlngs[i], {
-              color: "black",
-              weight: 3,
-              dashArray: "5, 10",
-            }).addTo(carte);
-          } else {
-            // par transport commun
-            polylines[i] = L.polyline(latlngs[i], {
-              color: "#" + moyen.display_informations.color,
-              weight: 8,
-            }).addTo(carte);
-            // dessiner les arrêts
-            moyen.stop_date_times.forEach((stop) => {
-              stops[i] = L.circle(
-                [stop.stop_point.coord.lat, stop.stop_point.coord.lon],
-                {
-                  radius: 20,
-                  fillColor: "white",
-                  fillOpacity: 1,
-                  color: "#" + moyen.display_informations.color,
-                  weight: 2,
-                },
-              ).addTo(carte);
-            });
-          }
-          i++;
+        if (!response.ok) {
+            throw new Error(`Erreur API trajet : ${response.status}`);
         }
-      });
-    })
-    .catch((error) => console.error("Error:", error));
+
+        const data = await response.json();
+        // On utilise le meilleur trajet
+        const trajet = data.journeys[0];
+        const duree = trajet.duration;
+        const lignes = [];
+
+        etaHTML.innerHTML = "<p>Durée du trajet : " + Math.round(duree / 3600) + " heures " + Math.round((duree % 3600) / 60) + " minutes</p>";
+
+
+        // Dessiner toutes les correspondance/transferts sur la carte
+        trajet.sections.forEach(moyen => {
+            // S'il n'y a pas de déplacement (donc pas de coordonnées geojson)
+            if (moyen.type === "waiting") return;
+
+            // Inverser l'ordre des coordonnées geojson (longitude,latitude) pour l'adapter à notre carte Leaflet (latitude,longitude)
+            // On utilise donc map qui renvoie un nouveau array transformé
+            const latlngs = moyen.geojson.coordinates.map(coord => [
+                coord[1],
+                coord[0]
+            ]);
+
+            // à pied
+            if (!moyen.display_informations) {
+                L.polyline(latlngs, {
+                    color: 'black',
+                    weight: 3,
+                    dashArray: '5, 10'
+
+                }).addTo(carte);
+            } else { // par transport commun
+                L.polyline(latlngs, {
+                    color: '#'+ moyen.display_informations.color,
+                    weight: 8
+                }).addTo(carte);
+
+                // dessiner les arrêts
+                moyen.stop_date_times?.forEach(stop => {
+                    L.circle([stop.stop_point.coord.lat,stop.stop_point.coord.lon],
+                    {
+                        radius: 20,
+                        fillColor: 'white',
+                        fillOpacity: 1,
+                        color: '#'+ moyen.display_informations.color,
+                        weight: 2
+                    }).addTo(carte);
+                })
+
+                // récupérer la ligne
+                const lineLink = moyen.links?.find(link => link.type === "line");
+                if (lineLink) lignes.push(lineLink.id);
+            }
+        });
+
+        // Requête API pour obtenir les perturbations d'une ligne
+        const perturbations = await Promise.all(
+            lignes.map(async ligne => {
+                const response = await fetch(
+                    `https://prim.iledefrance-mobilites.fr/marketplace/v2/navitia/line_reports/lines/${encodeURIComponent(ligne)}/line_reports?`,
+                    {
+                        headers: {
+                            "apiKey": MYAPIKEY
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error(
+                        `Erreur API perturbations (${ligne}) : ${response.status}`
+                    );
+                }
+
+                const data = await response.json();
+                // Récuperer seulement le première message de la première perturbation
+                const nom = data.line_reports[0].line.name;
+                const message = data.disruptions[0].messages[0].text;
+
+                return {
+                    ligne: nom,
+                    message: message
+                };
+
+            })
+        );
+
+        etaHTML.innerHTML += "<p>Perturbations sur le trajet :</p>";
+        etaHTML.innerHTML += "<ul>";
+        perturbations.forEach(p => etaHTML.innerHTML += "<li>Ligne " + p.ligne + " : " + p.message + "</li>" );
+        etaHTML.innerHTML += "</ul>";
+
+    } catch (error) {
+        console.error("Erreur lors du calcul du trajet :", error);
+    }
 }
 
 // CALCULER LE SCORE
