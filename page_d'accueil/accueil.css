@@ -9,7 +9,7 @@
 
 /* STYLE GENERAL DE LA PAGE */
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     background-color: #25303B;
     color: white;
     min-height: 100vh;
@@ -37,10 +37,15 @@ body {
 .ecran.actif {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 50px;
+    margin: 0;
 }
 
 /* PREMIER ECRAN */
+
+#ecran-accueil{
+    align-items: center;
+}
 
 /* GRAND TITRE */
 .titre-principal {
@@ -50,6 +55,7 @@ body {
     font-weight: 400;
     text-align: center;
     margin-bottom: 12px;
+    margin: 0;
 }
 
 
@@ -59,7 +65,12 @@ body {
     font-size: 22px;
     font-weight: 700;
     text-align: center;
-    margin-bottom: 35px;
+    margin: 0;
+}
+
+.titres{
+    display: flex;
+    flex-direction: column;
 }
 
 /* TEXTE EXPLICATIF */
@@ -68,7 +79,6 @@ body {
     font-size: 15px;
     font-style: italic;
     text-align: center;
-    margin-bottom: 55px;
 }
 
 /* BOUTONS PRINCIPAUX */
@@ -94,8 +104,6 @@ body {
 }
 
 #bouton-retour {
-    
-    margin-top: 20px;
     padding: 12px 30px;
     border: 2px solid white;
     border-radius: 25px;
@@ -103,22 +111,38 @@ body {
     color: white;
     font-size: 1rem;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 #bouton-retour:hover {
-    background-color: white;
-    color: #1972d2;
+    background-color: #64B5F6;
+    border: solid 2px #64B5F6;
+    transform: translateY(-2px);
 }
 
 /* DEUXIEME ECRAN */
 
+#ecran-reglages{
+    margin: 0;
+    gap: 75px;
+    align-items: center;
+}
+
+/* RÉGLAGES ET BOUTON RETOUR */
+.retour_reglages{
+    display: flex;
+    flex-direction: column;
+    align-items: baseline;
+    gap: 25px;
+    width: 100%;
+}
+
 /* TITRE DES REGLAGES */
 .titre-reglages {
-      font-family: "Plus Jakarta Sans", sans-serif;
+    font-family: "Gasoek One", sans-serif;
     align-self: flex-start;
-    font-size: 28px;
-    font-weight: 750;
-    margin-bottom: 45px;
+    font-size: 35px;
+    font-weight: 400;
 }
 
 /* LIGNES DES REGLAGES */
@@ -127,13 +151,11 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 40px;
 }
 
 /* NOM DES REGLAGES */
 .nom-reglage {
-      font-family: "Plus Jakarta Sans", sans-serif;
-
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 21px;
     white-space: nowrap;
 }
@@ -152,10 +174,10 @@ body {
     min-width: 155px;
     min-height: 44px;
     padding: 7px 22px;
-    border: 1px solid #eeeeee;
+    border: 2px solid #eeeeee;
     border-radius: 30px;
-    background-color: white;
-    color: #30363d;
+    background-color: transparent;
+    color: white;
     font-size: 17px;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
@@ -174,10 +196,7 @@ body {
 }
 
 /* BOUTON LANCER */
-#bouton-lancer {
-    margin-top: 70px;
-    margin-bottom: 65px;
-}
+
 
 /* INDICATEURS EN BAS */
 .indicateurs {
@@ -295,10 +314,10 @@ body {
     width: 300px;
     min-height: 44px;
     padding: 10px 16px;
-    border: 1px solid #eeeeee;
+    border: 2px solid #eeeeee;
     border-radius: 30px;
-    background-color: white;
-    color: #30363d;
+    background-color: transparent;
+    color: white;
     font-size: 17px;
     outline: none;
 }

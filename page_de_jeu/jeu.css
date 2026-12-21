@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
 /* REGLAGES GENERAUX */
 
 * {
@@ -7,34 +9,66 @@
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     color: white;
-    background-color: #64B5F6;
+    background-color: #25303B;
+    overflow-x: hidden;
 }
 
 
-/* PAGE DU JEU */
+/* CARTE EN ARRIERE-PLAN */
+
+#map-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    border: none;
+    border-radius: 0;
+    pointer-events: auto;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Cliquer sur les boutons de zoom Leaflet */
+#map-container .leaflet-control-container {
+    pointer-events: auto;
+}
+
+
+/* PAGE DU JEU (AU-DESSUS DE LA CARTE) */
 
 .game-page {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 1440px;
     min-height: 100vh;
-    margin: 0 auto;
-    padding: 25px 35px;
-
+    margin: 0;
+    padding: 25px 50px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
 }
 
 
 /* EN-TETE */
 
 .game-header {
+    pointer-events: auto;
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
     align-items: center;
     gap: 15px;
-    margin-bottom: 25px;
+    padding: 15px 25px;
+    border-radius: 16px;
+    background-color: #25303bd5;
+    backdrop-filter: blur(6px);
 }
 
 .timer {
@@ -62,7 +96,7 @@ body {
     font-size: 32px;
     font-weight: 400;
     letter-spacing: 2px;
-    color: #1972D2;
+    color: #64B5F6;
     margin: 0;
 }
 
@@ -80,39 +114,39 @@ body {
 /* ZONE PRINCIPALE */
 
 .game-content {
-    position: relative;
-    flex: 1;
-    min-height: 550px;
-    /* display: flex;
-    flex-direction: column; */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-top: auto;
+    pointer-events: none;
 }
 
 
-/* PHOTO ET CARTE */
+/* PHOTO DE LA STATION (CARTE FLOTTANTE) */
 
 .visual-container {
-    width: 100%;
-    flex: 1;
-    min-height: 450px;
+    position: fixed;
+    width: 25%;
+    height: 25%;
+    top: 150px;
+    z-index: 2;
+    pointer-events: auto;
     overflow: hidden;
-    border-radius: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.7);
-    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background-color: rgba(37, 48, 59, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 #station-photo {
     display: block;
     width: 100%;
     height: 100%;
-    min-height: 450px;
-    object-fit: contain;
-    background-color: #24415b;
-}
-
-#map {
-    width: 100%;
-    height: 100%;
-    min-height: 450px;
+    min-height: 0;
+    max-height: none;
+    object-fit: cover;
+    background-color: #64B5F6;
 }
 
 
@@ -126,14 +160,13 @@ body {
 /* RESULTATS DE LA MANCHE */
 
 .round-result {
+    pointer-events: auto;
     position: relative;
-    width: 100%;
-    flex-shrink: 0;
-    margin-top: 15px;
+    width: min(560px, 100%);
     padding: 15px 20px;
     border-radius: 12px;
-    background-color: rgba(25, 114, 210, 0.95);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    background-color: #25303bd5;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .round-result p {
@@ -150,35 +183,39 @@ body {
 }
 
 
-
 /* BOUTONS */
 
 button {
-    background-color: #1972D2;
+    pointer-events: auto;
+    background-color: #25303bd5;
     color: white;
-    border: 1px solid #1972D2;
+    border: 2px solid white;
     border-radius: 12px;
     padding: 13px 25px;
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 button:hover {
-    background-color: #125BA8;
-    border-color: #125BA8;
+    background-color: #42A5F5;
+    border-color: #42A5F5;
+    transform: translateY(-2px);
 }
 
 #validate-button {
-    align-self: flex-end;
-    margin-top: 15px;
-    flex-shrink: 0;
+    position: fixed;
+    right: 35px;
+    bottom: 25px;
+    z-index: 3;
+    pointer-events: auto;
+    margin-top: 0;
 }
 
 /* GROUPE DES BOUTONS EN HAUT A DROITE */
 .header-buttons {
     display: flex;
-    justify-items: center;
     justify-content: flex-end;
     gap: 10px;
 }
@@ -186,24 +223,23 @@ button:hover {
 /* BOUTON QUITTER */
 #quit-game {
     padding: 10px 16px;
-    border: 1px solid #2478cf;
+    border: 2px solid white;
     border-radius: 10px;
-    background-color: white;
-    color: #2478cf;
+    background-color: #25303bd5;
+    color: white;
     font-size: 14px;
     cursor: pointer;
 }
 
 #quit-game:hover {
-    background-color: #2478cf;
-    color: white;
+    background-color: #42A5F5;
+    border-color: #42A5F5;
 }
 
 
 /* TABLETTE */
 
 @media (max-width: 900px) {
-
     .game-page {
         padding: 20px;
     }
@@ -213,18 +249,15 @@ button:hover {
     }
 
     .visual-container,
-    #station-photo,
-    #map {
-        min-height: 400px;
+    #station-photo {
+        max-height: 30vh;
     }
-
 }
 
 
 /* TELEPHONE */
 
 @media (max-width: 600px) {
-
     .game-page {
         padding: 15px;
     }
@@ -245,13 +278,11 @@ button:hover {
     }
 
     .header-buttons {
-    grid-column: 2;
-    grid-row: 2;
-    justify-self: end;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 6px;
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: end;
+        flex-wrap: wrap;
+        gap: 6px;
     }
 
     .header-buttons button {
@@ -264,22 +295,24 @@ button:hover {
     }
 
     .visual-container,
-    #station-photo,
-    #map {
-        min-height: 350px;
+    #station-photo {
+        width: 100%;
+        max-height: 26vh;
     }
 
     #validate-button {
-        width: 100%;
+        width: auto;
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
     }
 
     .round-result {
-    padding: 12px;
-    margin-top: 12px;
+        width: 100%;
+        padding: 12px;
     }
 
     .round-anecdote {
         font-size: 0.9rem;
     }
-
 }

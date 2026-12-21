@@ -1,129 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Métro Guessr - Accueil</title>
 
-    <link rel="stylesheet" href="accueil.css">
+    <link rel="stylesheet" href="accueil.css" />
     <script src="accueil.js" defer></script>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <main class="accueil">
+      <!-- PREMIER ECRAN : PRESENTATION -->
+      <section id="ecran-accueil" class="ecran actif">
+        <div class="titres">
+          <h1 class="titre-principal">Métro Guessr</h1>
 
-        <!-- PREMIER ECRAN : PRESENTATION -->
-        <section id="ecran-accueil" class="ecran actif">
-
-            <h1 class="titre-principal">Métro Guessr</h1>
-
-            <h2 class="sous-titre">
-                Devinez l’emplacement des stations de métros de Paris.
-            </h2>
-
-            <p class="description">
-                Vous avez 10 à 30 secondes pour deviner et placer votre point sur l’emplacement choisi.
-                <br>
-                Plus vous êtes proche, plus vous gagnez des points.
-            </p>
-
-            <button id="bouton-decouvrir" class="bouton-principal">
-                Découvrir
-            </button>
-
-        </section>
-
-
-        <!-- DEUXIEME ECRAN : REGLAGES -->
-        <section id="ecran-reglages" class="ecran">
-
-            <h2 class="titre-reglages">Réglages de la partie</h2>
-
-            <!-- CHOIX DU PSEUDO -->
-            <div class="ligne-reglage ligne-pseudo">
-
-                <label for="pseudo-joueur" class="nom-reglage">
-                    Votre pseudo
-                </label>
-
-                <input
-                    type="text"
-                    id="pseudo-joueur"
-                    class="champ-pseudo"
-                    placeholder="Entrez votre pseudo"
-                    maxlength="20"
-                    autocomplete="nickname"
-                >
-
-            </div>
-
-            <!-- CHOIX DU NOMBRE DE MANCHES -->
-            <div class="ligne-reglage">
-
-                <p class="nom-reglage">Nombres de manches</p>
-
-                <div class="choix-options" id="choix-manches">
-
-                    <button class="option selectionnee" data-valeur="5">
-                        5 manches
-                    </button>
-
-                    <button class="option" data-valeur="10">
-                        10 manches
-                    </button>
-
-                    <button class="option" data-valeur="20">
-                        20 manches
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- CHOIX DE LA DIFFICULTE -->
-            <div class="ligne-reglage">
-
-                <p class="nom-reglage">Difficulté</p>
-
-                <div class="choix-options" id="choix-difficulte">
-
-                    <button class="option selectionnee" data-valeur="facile">
-                        Facile
-                    </button>
-
-                    <button class="option" data-valeur="intermediaire">
-                        Intermédiaire
-                    </button>
-
-                    <button class="option" data-valeur="difficile">
-                        Difficile
-                    </button>
-
-                </div>
-
-            </div>
-
-            <button id="bouton-retour">Retour</button>
-
-            <button id="bouton-lancer" class="bouton-principal">
-                Lancer une partie
-            </button>
-
-        </section>
-
-
-        <!-- INDICATEURS DE NAVIGATION -->
-        <div class="indicateurs">
-
-            <span id="indicateur-1" class="indicateur actif-indicateur"></span>
-
-            <span id="indicateur-2" class="indicateur"></span>
-
+          <h2 class="sous-titre">
+            Devinez l’emplacement des stations de métros de Paris.
+          </h2>
         </div>
 
-    </main>
+        <p class="description">
+          Vous avez 10 à 30 secondes pour deviner et placer votre point sur
+          l’emplacement choisi.
+          <br />
+          Plus vous êtes proche, plus vous gagnez des points.
+        </p>
 
-</body>
+        <button id="bouton-decouvrir" class="bouton-principal">
+          Découvrir
+        </button>
+      </section>
+
+      <!-- DEUXIEME ECRAN : REGLAGES -->
+
+      <section id="ecran-reglages" class="ecran">
+        <div class="retour_reglages">
+          <button id="bouton-retour">Retour</button>
+
+          <h2 class="titre-reglages">Réglages de la partie</h2>
+
+          <!-- CHOIX DU PSEUDO -->
+          <div class="ligne-reglage ligne-pseudo">
+            <label for="pseudo-joueur" class="nom-reglage">
+              Votre pseudo
+            </label>
+
+            <input
+              type="text"
+              id="pseudo-joueur"
+              class="champ-pseudo"
+              placeholder="Entrez votre pseudo"
+              maxlength="20"
+              autocomplete="nickname"
+            />
+          </div>
+
+          <!-- CHOIX DU NOMBRE DE MANCHES -->
+          <div class="ligne-reglage">
+            <p class="nom-reglage">Nombres de manches</p>
+
+            <div class="choix-options" id="choix-manches">
+              <button class="option selectionnee" data-valeur="5">
+                5 manches
+              </button>
+
+              <button class="option" data-valeur="10">10 manches</button>
+
+              <button class="option" data-valeur="20">20 manches</button>
+            </div>
+          </div>
+
+          <!-- CHOIX DE LA DIFFICULTE -->
+          <div class="ligne-reglage">
+            <p class="nom-reglage">Difficulté</p>
+
+            <div class="choix-options" id="choix-difficulte">
+              <button class="option selectionnee" data-valeur="facile">
+                Facile
+              </button>
+
+              <button class="option" data-valeur="intermediaire">
+                Intermédiaire
+              </button>
+
+              <button class="option" data-valeur="difficile">Difficile</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="bouton-lancer" class="bouton-principal">
+          Lancer une partie
+        </button>
+      </section>
+
+      <!-- INDICATEURS DE NAVIGATION -->
+      <div class="indicateurs">
+        <span id="indicateur-1" class="indicateur actif-indicateur"></span>
+
+        <span id="indicateur-2" class="indicateur"></span>
+      </div>
+    </main>
+  </body>
 </html>

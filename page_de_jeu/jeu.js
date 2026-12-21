@@ -75,8 +75,6 @@ const mapContainer = document.getElementById("map-container");
 
 const photoStation = document.getElementById("station-photo");
 
-const boutonCarte = document.getElementById("toggle-view");
-
 const boutonQuitter = document.getElementById("quit-game");
 
 const boutonValider = document.getElementById("validate-button");
@@ -157,40 +155,6 @@ carte.on("click", function(e) {
         positionJoueur = e.target.getLatLng();
 
     });
-
-});
-
-
-// PASSER DE LA PHOTO A LA CARTE
-
-boutonCarte.addEventListener("click", function() {
-
-    if (mapContainer.classList.contains("hidden")) {
-
-        // Afficher la carte
-        photoContainer.classList.add("hidden");
-
-        mapContainer.classList.remove("hidden");
-
-        boutonCarte.textContent = "PHOTO";
-
-        // Actualiser les dimensions de Leaflet
-        setTimeout(function() {
-
-            carte.invalidateSize();
-
-        }, 100);
-
-    } else {
-
-        // Afficher la photo
-        mapContainer.classList.add("hidden");
-
-        photoContainer.classList.remove("hidden");
-
-        boutonCarte.textContent = "CARTE";
-
-    }
 
 });
 
@@ -464,10 +428,6 @@ function validerManche() {
     // Forcer l'affichage de la carte apres validation
     photoContainer.classList.add("hidden");
 
-    mapContainer.classList.remove("hidden");
-
-    boutonCarte.textContent = "PHOTO";
-
     setTimeout(function() {
 
         carte.invalidateSize();
@@ -581,14 +541,7 @@ function mancheSuivante() {
     // Masquer les resultats
     resultatMancheHTML.classList.add("hidden");
 
-
-    // Revenir a la photo
-    mapContainer.classList.add("hidden");
-
     photoContainer.classList.remove("hidden");
-
-    boutonCarte.textContent = "CARTE";
-
 
     // Remettre le bouton de validation
     boutonValider.textContent = "VALIDER";
